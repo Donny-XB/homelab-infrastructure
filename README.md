@@ -19,15 +19,15 @@ Detailed work log: [October 14 NAS and Plex milestone](docs/build-log-2026-10-14
 
 ## Immediate Next Priority
 
-[**SENTINEL — Blue Team and Digital Network Intelligence**](docs/learning-agenda.md#sentinel) is the first cybersecurity specialization. Start with a network baseline, then combine endpoint monitoring, communications metadata, device continuity, threat intelligence, incident investigation and human-reviewed automation.
+**Finish the homelab and ORACLE local AI model.** Review the remaining infrastructure work, then finish configuring and testing the local model. Ollama is already running in an Ubuntu VM on Proxmox, and n8n has an approval workflow.
 
-ORACLE runs local models through Ollama on Ubuntu in Proxmox. The n8n approval workflow provides a foundation for the final phase. Offline tutoring remains an optional extension.
+Once both builds are complete, start the [SENTINEL 30-day plan](docs/learning-agenda.md#sentinel). This first cybersecurity specialization blends Blue Team operations with digital network intelligence.
 
 ## Complete Learning Curriculum
 
 The [**expanded Techie learning curriculum**](docs/learning-agenda.md) includes **17 hands-on tracks (0–16)**, each with learning objectives, exercises, practical deliverables, and progress checkpoints. **Learning depth and just-in-time language sequencing updated October 25, 2026.**
 
-- **Foundation and next steps** — Use the NAS, Plex and Proxmox lab to practice Linux, networking and Python alongside SENTINEL.
+- **Current work** — [Homelab and ORACLE build priorities](docs/learning-agenda.md#current-status-and-priority).
 - **Cybersecurity:** Blue-team monitoring and incident response; isolated red-team and purple-team exercises; dedicated **Pwnagotchi/Wi-Fi security** (authorized capture auditing, Kismet/Wireshark, Python plugins, wireless defense). See the [12 advanced Red/Blue/Purple Team modules and investigation capstone](docs/red-blue-purple-specializations.md): threat hunting, adversary emulation, detection engineering, DFIR, malware research, AD/identity, web/API, cloud, deception, CTI, DevSecOps and BAS.
 - **Self-hosting and physical technology:** Privacy, backups, home automation/Ring, smart access, IoT and local AI agents.
 - **RF and hardware:** SDR fundamentals, weather satellite reception, surveillance/ALPR technical awareness, strictly contained RF interference/resilience labs, RF red/blue/purple tests, cyberdeck/Flipper/Proxmark/embedded firmware, and a future mission-control dashboard.
