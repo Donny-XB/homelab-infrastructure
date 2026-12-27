@@ -19,17 +19,15 @@ Detailed work log: [October 14 NAS and Plex milestone](docs/build-log-2026-10-14
 
 ## Immediate Next Priority
 
-**Build a fully local AI assistant/tutor before starting the cybersecurity labs.**
+[**SENTINEL — Blue Team and Digital Network Intelligence**](docs/learning-agenda.md#sentinel) is the first cybersecurity specialization. Start with a network baseline, then combine endpoint monitoring, communications metadata, device continuity, threat intelligence, incident investigation and human-reviewed automation.
 
-The preferred AI host is the Dell OptiPlex 7060 rather than the Raspberry Pi, which will continue serving NAS and Plex workloads. Select the local model and runtime only after verifying the Dell's CPU, RAM, GPU, and storage. Focus first on cybersecurity tutoring, study support, safe lab guidance, and local reference notes. Keep tool permissions narrow and require approval for system-changing actions.
-
-After the AI assistant is usable, proceed to the isolated blue-team/red-team/purple-team learning environments.
+ORACLE runs local models through Ollama on Ubuntu in Proxmox. The n8n approval workflow provides a foundation for the final phase. Offline tutoring remains an optional extension.
 
 ## Complete Learning Curriculum
 
 The [**expanded Techie learning curriculum**](docs/learning-agenda.md) includes **17 hands-on tracks (0–16)**, each with learning objectives, exercises, practical deliverables, and progress checkpoints. **Learning depth and just-in-time language sequencing updated October 25, 2026.**
 
-- **Foundation and immediate next:** Completed Pi-NAS/Plex build, **fully local AI cybersecurity tutor on the Dell**, Linux/networking/virtualization, Python and automation.
+- **Foundation and next steps** — Use the NAS, Plex and Proxmox lab to practice Linux, networking and Python alongside SENTINEL.
 - **Cybersecurity:** Blue-team monitoring and incident response; isolated red-team and purple-team exercises; dedicated **Pwnagotchi/Wi-Fi security** (authorized capture auditing, Kismet/Wireshark, Python plugins, wireless defense). See the [12 advanced Red/Blue/Purple Team modules and investigation capstone](docs/red-blue-purple-specializations.md): threat hunting, adversary emulation, detection engineering, DFIR, malware research, AD/identity, web/API, cloud, deception, CTI, DevSecOps and BAS.
 - **Self-hosting and physical technology:** Privacy, backups, home automation/Ring, smart access, IoT and local AI agents.
 - **RF and hardware:** SDR fundamentals, weather satellite reception, surveillance/ALPR technical awareness, strictly contained RF interference/resilience labs, RF red/blue/purple tests, cyberdeck/Flipper/Proxmark/embedded firmware, and a future mission-control dashboard.
@@ -54,7 +52,7 @@ The [**Cybersecurity Hardware & Tooling Curriculum**](docs/cybersecurity-hardwar
 ## Architecture
 
 - **Storage and media:** Raspberry Pi 5 NAS, OpenMediaVault 8, IronWolf 4 TB, Docker, Plex.
-- **Next compute:** Dell OptiPlex 7060 for local AI; eventual virtualization and cybersecurity labs.
+- **Lab compute** — Dell OptiPlex 7060 for virtualization and local AI.
 - **Automation (planned):** Home Assistant and narrowly scoped agent integrations.
 - **Development:** Python, Git, APIs.
 - **Security (planned):** Segmented lab networks, logging, monitoring, safe attack/detection exercises.
