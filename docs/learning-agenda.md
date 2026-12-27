@@ -1,9 +1,9 @@
 # Techie Homelab — Complete Learning Curriculum
 
-**Living roadmap | Expanded 2026-10-14 | Learning depth updated 2026-10-25**  
+**Living roadmap | Blue Team and digital network intelligence integrated December 27, 2026**
 **Philosophy:** This is a playground of hands-on projects, not a rigid productivity schedule. Follow curiosity, take breaks, and record what was learned. The suggested progression gives each experiment a useful foundation without requiring a strict calendar.
 
-> **Current order matters:** The Raspberry Pi NAS/Plex milestone is complete. **Build the fully local AI cybersecurity tutor next.** Only then move into the cybersecurity lab exercises. Other tracks are optional branches and can be revisited freely.
+> **Start here.** Use the existing homelab as your foundation. [SENTINEL](#sentinel) is the first major cybersecurity specialization. Work through one investigation across six phases, drawing on Tracks 2 and 3 as needed.
 
 ## Current status and priority
 
@@ -15,18 +15,18 @@
 | Docker + Plex media server | **Operational** | Local and remote media playback confirmed |
 | Independent NAS backup | **Deferred** | Obtain a *separate physical drive*; do **not** use the Windows PC as the substitute backup destination |
 | Email alert notifications | **Deferred / optional** | Not required for current NAS operation |
-| Local AI cybersecurity tutor on Dell OptiPlex 7060 | **NEXT** | Verify hardware specs, then select appropriate runtime and model |
-| Cybersecurity virtual machines and lab exercises | **Planned after local AI** | Start with a contained lab network |
+| ORACLE and automation | **Foundation deployed** | Ollama on Ubuntu in Proxmox and n8n approval workflows. Offline tutoring remains a separate extension. |
+| SENTINEL | **Next project** | Characterize normal lab traffic, then connect endpoint evidence. |
 | Home automation, privacy, SDR/RF, satellite, hardware hacking and mission control | **Exploration tracks** | No fixed deadlines |
 
-## Personalized cybersecurity learning depths (updated 2026-10-25)
+## Personalized cybersecurity learning depths (updated 2026-12-27)
 
 **The rule: build for a real use case, learn only the supporting theory/language needed now, and specialize by interest.** These are priorities, not deadlines or a requirement to master every tool. The NAS, ORACLE, THE FORGE, REEL and security lab provide a continuous set of practical use cases.
 
 | Cybersecurity subject | Depth | Expected hands-on outcome |
 | --- | --- | --- |
 | Network security & reconnaissance | **GO DEEP** | Map and segment an owned lab, explain packet flow, scan authorized services, analyze PCAPs and assess changes |
-| Threat hunting & digital forensics / incident response (DFIR) | **GO DEEP** | Establish telemetry, hunt hypotheses, reconstruct timelines, preserve evidence and explain conclusions |
+| Blue Team and digital network intelligence (TDNA preparation) | **GO DEEP** | Characterize a network, analyze communications metadata, assess device continuity, hunt threats and reconstruct incidents from evidence |
 | Red Team / penetration testing | **GO DEEP** | Perform scoped tests of isolated targets, write findings, remediate and retest with defender telemetry |
 | Malware analysis & reverse engineering | **GO DEEP — LATER** | Build a separately isolated analysis range, analyze safe training executables, inspect binaries and write YARA/behavior reports |
 | Web application & API security | **GO DEEP** | Build a small app/API, test intentionally vulnerable training apps, fix vulnerabilities and verify remediation |
@@ -62,10 +62,10 @@
 ### Practical cybersecurity project sequence (flexible, not a timetable)
 
 1. **Foundation through real services:** Maintain COMMS (NAS/Plex), ORACLE (AI tutor), THE FORGE (Proxmox and automation); document networking, Linux/Windows, backups and isolation. Avoid breaking household services for experiments.
-2. **Network reconnaissance:** Use Packet Tracer plus an isolated/authorized network, Python and Wireshark; deliver a topology, service inventory and traffic analysis.
-3. **SENTINEL: hunt + investigate:** Bring in test endpoint logs, Sysmon/Wazuh, a hunt hypothesis, detection rule, and forensic timeline; learn PowerShell when the Windows evidence demands it.
+2. **Network characterization (SENTINEL phase 1).** Use a lab diagram, service inventory and Wireshark to explain expected traffic.
+3. **[SENTINEL](#sentinel) phases 2–6.** Combine monitoring, digital network intelligence, CTI, hunting, DFIR and human-reviewed automation in one investigation.
 4. **SPECTRE + web security:** Practice scoped adversary simulation and a tiny website/API with HTML/JavaScript/PHP/SQL; verify vulnerabilities and fixes inside a disposable lab.
-5. **OSINT / CTI:** Research public threat reporting, establish source confidence and link a technique to a hypothesis and detection within SENTINEL.
+5. **OSINT and CTI extension.** Revisit the SENTINEL assessment with a second independent source and document whether it changes the assessment.
 6. **ORACLE security:** Test a deliberately limited local AI tool workflow for prompt injection, unsafe tool access and data leakage; then enforce mitigations and retest.
 7. **Malware/reverse engineering — deliberately later:** First prepare strong VM isolation and rollback; then introduce C/C++/Assembly using harmless training binaries before any higher-risk specimen work.
 8. **Breadth samplers:** Fit wireless/SDR and embedded mini-projects around interests; explore cloud IAM/logs once. Expand only when a use case earns it.
@@ -120,7 +120,7 @@ For each module, record four things in GitHub:
 
 **Proof of understanding:** From a different device, explain why an SMB share is not a directory, what an IP reservation does, what Docker persists, and why a single disk is not a backup.
 
-## Track 1 — Fully Local AI Cybersecurity Tutor (**immediate next project**)
+## Track 1 — Fully Local AI Cybersecurity Tutor (ORACLE extension)
 
 **Purpose:** Build a private assistant that teaches networking, Linux, programming, and cybersecurity, and later helps with authorized lab work.
 
@@ -147,7 +147,7 @@ For each module, record four things in GitHub:
 
 **Deliverables:** Hardware inventory, model-selection notes, architecture diagram, reproducible deployment notes, sample study sessions, offline test results and secure access controls.
 
-**Done when:** The Dell can run a usable local tutor, answer cybersecurity questions, quiz from local notes and function without a cloud inference service. This comes **before** the red/blue cybersecurity labs.
+**Done when:** The Dell can run a usable local tutor, answer cybersecurity questions, quiz from local notes and function without a cloud inference service.
 
 ## Track 2 — Linux, Networking and Virtualization Foundations
 
@@ -191,28 +191,62 @@ For each module, record four things in GitHub:
 
 **Checkpoint:** Build one documented Python tool with tests, a README, safe configuration and reproducible output.
 
-## Track 4 — Blue Team: Detection, Monitoring and Incident Response
+<a id="sentinel"></a>
 
-**Purpose:** Learn how defenders observe, identify, investigate and respond to suspicious activity.
+## Track 4 — SENTINEL | Blue Team and Digital Network Intelligence
 
-**Study**
-- Logs and telemetry: Windows Event Logs/Sysmon, Linux journald/auth logs, DNS, firewall, application and network data.
-- Wireshark packet analysis: protocols, display filters, conversations, timing, DNS/HTTP/TLS metadata.
-- Security monitoring: Wazuh or another SIEM, Suricata, Zeek, agents, sensors and normalized fields.
-- Baselines, anomaly detection, alert quality, false positives, event correlation and MITRE ATT&CK mapping.
-- Vulnerability inventory, patch management, hardening, host firewalls, least privilege, MFA and response playbooks.
-- Incident response lifecycle: preparation, detection, triage, containment, eradication, recovery and lessons learned.
-- Introductory digital forensics: hashes, timestamps, timelines, preservation and chain of custody in simulated cases.
+**Case question.** A lab service receives a familiar pattern of requests from a new IP address. Is this the same device after a lease change, a different device running the same software, or an event worth escalating? Carry the same case from packet analysis to a short decision brief.
 
-**Lab path**
-1. Deploy a test Windows/Linux endpoint and collect logs.
-2. Send test events into a monitoring platform.
-3. Import benign and simulation PCAPs into Wireshark/Zeek/Suricata.
-4. Create two clear detection rules, document their assumptions and false-positive cases.
-5. Walk through a simulated incident and capture a defensible timeline.
-6. Practice a safe recovery action on a snapshot-based VM.
+Use isolated VMs on THE FORGE, benign traffic and synthetic records. Keep raw evidence, personal data and real network identifiers private. Publish only sanitized diagrams, fictional examples, queries and findings. Describe finished work as independent lab experience.
 
-**Deliverables:** Telemetry map, investigation notebook, alert/detection rules, incident report and updated hardening checklist.
+### First 30 days, flexible pace
+
+| Window | Build | Checkpoint |
+| --- | --- | --- |
+| Week 1 | Draw the lab, verify isolation and snapshots, read Linux logs and use Python to count events by host | Explain the expected path from client to service |
+| Week 2 | Compare idle and active traffic in Wireshark with the service inventory | Annotate a normal session and one unexpected observation |
+| Week 3 | Use Bash to select logs and Python to normalize timestamps and summarize flows | Reproduce a timeline from two sources |
+| Week 4 | Connect Sysmon and Linux logs to Wazuh, test one detection and run a small hunt | Explain one alert, a benign alternative and the next evidence needed |
+
+The first month previews the investigation. Reuse these artifacts as you work through the six milestones. Add tools only when a question calls for them.
+
+### 1. Characterize the network
+
+- [ ] Compare expected and observed DNS, TCP, HTTP and TLS activity. Use Wireshark for individual conversations and Zeek for summaries. Add tcpdump or TShark when repeated collection becomes useful.
+- [ ] Deliver a topology, service inventory and baseline of timing, volume and dependencies. Identify a visibility gap and explain what encrypted traffic leaves observable.
+
+### 2. Build the home SOC
+
+- [ ] Send Windows Event Logs, Sysmon and Linux authentication events to Wazuh. Verify timestamps and trace a known test event from source to dashboard. Add Suricata for network alerts if useful.
+- [ ] Write two detections, one for an unexpected service connection and one for a lab service stopping. Test each against a known event and a normal control. Document false positives and the triage decision.
+- [ ] Save the telemetry map, rules and triage notes. Review patching, host firewalls, least privilege and MFA. Compare Elastic or Splunk later if a query warrants it.
+
+### 3. Analyze communications metadata and device continuity
+
+- [ ] Use synthetic flow records or Zeek logs to compare frequency, duration, bytes and time of day across two periods. Use Pandas or SQL for aggregation and NetworkX or Gephi for a relationship graph.
+- [ ] Introduce a simulated DHCP lease change and a second device with similar traffic. Compare lease records, endpoint identifiers and timing. Withhold one source and reassess confidence.
+- [ ] Deliver a graph and continuity table with supporting evidence, contradictory evidence, confidence and unknowns. Explain why a shared IP or schedule alone cannot establish identity.
+
+### 4. Turn threat intelligence into a testable question
+
+- [ ] Review a public threat report. Separate reported behavior from observations in the lab. Map a supported behavior to MITRE ATT&CK and identify logs that could confirm or challenge it.
+- [ ] Write a one-page assessment with sources, confidence, alternative explanations and one hunt hypothesis. Use Navigator for coverage or MISP/OpenCTI if managing multiple reports.
+
+### 5. Hunt and reconstruct the incident
+
+- [ ] Test the hypothesis against the baseline. Correlate network and host evidence in UTC. Preserve original records and document hashes, collection times and handling.
+- [ ] Use a prepared training image for disk or memory triage when needed. Choose Autopsy, Volatility or Velociraptor based on the missing evidence. Practice Sigma on logs and YARA on harmless sample files.
+- [ ] Walk through containment, remediation and recovery on a disposable VM. Restore a snapshot and verify service health and telemetry. Retest a detection and update the hardening checklist.
+- [ ] Deliver the incident timeline, findings, unresolved questions and a short briefing recommending whether to close, monitor or escalate the case.
+
+### 6. Automate the reviewed workflow
+
+- [ ] Use n8n to pass sanitized event summaries to ORACLE for enrichment and a draft report. Require human review before distribution or response actions.
+- [ ] Compare the draft with the manual timeline. Check every claim against an event ID, flag unsupported conclusions and verify that a rejected action stops.
+- [ ] Save a sanitized workflow diagram, sample input and reviewed output. Record what automation missed.
+
+**Capstone review.** Brief the case in five minutes. Show the network map, communications graph, continuity assessment, detection results and forensic timeline. Explain which evidence changed the decision and what would change it again.
+
 
 ## Track 5 — Red Team Foundations and Purple Team Exercises
 
@@ -316,7 +350,7 @@ For each module, record four things in GitHub:
 5. **Purple Team:** Improve a control/detection, retest, and document before/after evidence.
 6. **Optional CTI/BAS/AI:** Connect public reporting, repeated validation and local AI-assisted study.
 
-All lab exercises stay scoped, consent-based and isolated from household services. This curriculum is **planned**, not work already completed. The **local AI tutor stays the next project**.
+All lab exercises stay scoped, consent-based and isolated from household services. This curriculum is **planned**, not work already completed. SENTINEL remains the first cybersecurity specialization.
 
 ## Track 7 — Privacy, Personal Security and Self-Hosting
 
@@ -460,7 +494,7 @@ All lab exercises stay scoped, consent-based and isolated from household service
 
 ## Track 14 — Wireless, Embedded Hardware and Cyberdeck
 
-**Dedicated hands-on hardware syllabus:** [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-toolkit.md). Includes Flipper Zero, Proxmark3, ChameleonUltra, Pwnagotchi, Wi-Fi monitoring adapters, WiFi Pineapple, RTL-SDR, HackRF/PortaPack, tinySA, YARD Stick One, USB Rubber Ducky, O.MG Cable, LAN Turtle, Bus Pirate, logic analyzers, USB-UART, JTAG tools, ChipWhisperer, ESP32, and cyberdecks. Hardware selections are **planned options, not an owned-equipment inventory**, and this branch does **not** supersede the local AI tutor priority.
+**Dedicated hands-on hardware syllabus:** [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-toolkit.md). Includes Flipper Zero, Proxmark3, ChameleonUltra, Pwnagotchi, Wi-Fi monitoring adapters, WiFi Pineapple, RTL-SDR, HackRF/PortaPack, tinySA, YARD Stick One, USB Rubber Ducky, O.MG Cable, LAN Turtle, Bus Pirate, logic analyzers, USB-UART, JTAG tools, ChipWhisperer, ESP32, and cyberdecks. Hardware selections are **planned options, not an owned-equipment inventory**.
 
 **Purpose:** Gain working knowledge of firmware, interfaces, wireless protocols and physical devices through one or two owned-hardware demos. Treat the full tooling list as optional exploration.
 
@@ -539,13 +573,13 @@ These tracks can reinforce knowledge for **CompTIA A+**, **Network+**, **Securit
 | Services, virtualization and architecture | 1, 2, 15, 16 |
 | RF/signal processing and hardware | 9–14 |
 
-## Suggested immediate return point after the break
+## Suggested starting session
 
-1. Power on the Dell OptiPlex 7060 and record hardware resources (CPU, RAM, SSD, GPU/iGPU).
-2. Pick the smallest suitable fully local AI stack from real measurements.
-3. Get basic model inference and an interactive interface working.
-4. Add a cybersecurity tutor workflow with local notes and an offline test.
-5. Only **after that**, move into the isolated cybersecurity labs.
+1. Draw one test client, its DNS resolver and a local test service. Label the connections you expect.
+2. Record five minutes of idle activity on the isolated test client. Then open the local service by hostname twice and note the times.
+3. Compare the two periods in Wireshark. Record the source, destination, protocol, time and evidence for each expected connection. Did the second visit need a fresh DNS query?
+4. Save the capture privately. Start the [SENTINEL](#sentinel) notebook with one observation, one possible explanation and one question to test next.
+
 
 ## Guiding principle
 
