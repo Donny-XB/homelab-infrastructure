@@ -3,7 +3,7 @@
 **Living roadmap | Blue Team and digital network intelligence integrated December 27, 2026**
 **Philosophy:** This is a playground of hands-on projects, not a rigid productivity schedule. Follow curiosity, take breaks, and record what was learned. The suggested progression gives each experiment a useful foundation without requiring a strict calendar.
 
-> **Start here.** Use the existing homelab as your foundation. [SENTINEL](#sentinel) is the first major cybersecurity specialization. Work through one investigation across six phases, drawing on Tracks 2 and 3 as needed.
+> **Current priority** — Finish the homelab and ORACLE local AI build. Once both are ready, begin [SENTINEL](#sentinel), the first cybersecurity specialization. Its 30-day plan starts then.
 
 ## Current status and priority
 
@@ -15,8 +15,9 @@
 | Docker + Plex media server | **Operational** | Local and remote media playback confirmed |
 | Independent NAS backup | **Deferred** | Obtain a *separate physical drive*; do **not** use the Windows PC as the substitute backup destination |
 | Email alert notifications | **Deferred / optional** | Not required for current NAS operation |
-| ORACLE and automation | **Foundation deployed** | Ollama on Ubuntu in Proxmox and n8n approval workflows. Offline tutoring remains a separate extension. |
-| SENTINEL | **Next project** | Characterize normal lab traffic, then connect endpoint evidence. |
+| Homelab build | **In progress** | Check THE FORGE, COMMS and automation against the intended setup. Document remaining work and verify the finished setup. |
+| ORACLE local AI | **In progress** | Build on Ollama in the Ubuntu VM and the existing n8n approval workflow. Finish the local model setup and test it with local notes offline. |
+| SENTINEL | **Queued after both builds** | Start the 30-day plan with network characterization. |
 | Home automation, privacy, SDR/RF, satellite, hardware hacking and mission control | **Exploration tracks** | No fixed deadlines |
 
 ## Personalized cybersecurity learning depths (updated 2026-12-27)
@@ -61,7 +62,7 @@
 
 ### Practical cybersecurity project sequence (flexible, not a timetable)
 
-1. **Foundation through real services:** Maintain COMMS (NAS/Plex), ORACLE (AI tutor), THE FORGE (Proxmox and automation); document networking, Linux/Windows, backups and isolation. Avoid breaking household services for experiments.
+1. **Finish the homelab and local AI build.** Complete the remaining work on COMMS, THE FORGE and ORACLE. Use the Track 1 offline test to verify the local model and tutor workflow.
 2. **Network characterization (SENTINEL phase 1).** Use a lab diagram, service inventory and Wireshark to explain expected traffic.
 3. **[SENTINEL](#sentinel) phases 2–6.** Combine monitoring, digital network intelligence, CTI, hunting, DFIR and human-reviewed automation in one investigation.
 4. **SPECTRE + web security:** Practice scoped adversary simulation and a tiny website/API with HTML/JavaScript/PHP/SQL; verify vulnerabilities and fixes inside a disposable lab.
@@ -120,7 +121,7 @@ For each module, record four things in GitHub:
 
 **Proof of understanding:** From a different device, explain why an SMB share is not a directory, what an IP reservation does, what Docker persists, and why a single disk is not a backup.
 
-## Track 1 — Fully Local AI Cybersecurity Tutor (ORACLE extension)
+## Track 1 — Finish ORACLE and the local AI model
 
 **Purpose:** Build a private assistant that teaches networking, Linux, programming, and cybersecurity, and later helps with authorized lab work.
 
@@ -199,7 +200,9 @@ For each module, record four things in GitHub:
 
 Use isolated VMs on THE FORGE, benign traffic and synthetic records. Keep raw evidence, personal data and real network identifiers private. Publish only sanitized diagrams, fictional examples, queries and findings. Describe finished work as independent lab experience.
 
-### First 30 days, flexible pace
+### First 30 days of SENTINEL, flexible pace
+
+Day 1 begins after the homelab and ORACLE builds are complete.
 
 | Window | Build | Checkpoint |
 | --- | --- | --- |
@@ -574,6 +577,12 @@ These tracks can reinforce knowledge for **CompTIA A+**, **Network+**, **Securit
 | RF/signal processing and hardware | 9–14 |
 
 ## Suggested starting session
+
+1. Compare the intended homelab setup with what is running on THE FORGE, COMMS and ORACLE. Mark each item working, unfinished or deferred.
+2. Pick the first unfinished item that affects everyday use. Record how to verify it, then finish and test it.
+3. For ORACLE, check the existing Ollama model and interface against Track 1. Resume at the first unfinished step.
+
+## First SENTINEL session after both builds
 
 1. Draw one test client, its DNS resolver and a local test service. Label the connections you expect.
 2. Record five minutes of idle activity on the isolated test client. Then open the local service by hostname twice and note the times.
