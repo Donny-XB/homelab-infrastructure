@@ -209,7 +209,7 @@ Day 1 begins after the homelab and ORACLE builds are complete.
 | Week 1 | Draw the lab, verify isolation and snapshots, read Linux logs and use Python to count events by host | Explain the expected path from client to service |
 | Week 2 | Compare idle and active traffic in Wireshark with the service inventory | Annotate a normal session and one unexpected observation |
 | Week 3 | Use Bash to select logs and Python to normalize timestamps and summarize flows | Reproduce a timeline from two sources |
-| Week 4 | Connect Sysmon and Linux logs to Wazuh, test one detection and run a small hunt | Explain one alert, a benign alternative and the next evidence needed |
+| Week 4 | Index Sysmon and Linux logs in Splunk Enterprise, write SPL searches, build a dashboard and test an alert | Explain one alert, a benign alternative and the next evidence needed |
 
 The first month previews the investigation. Reuse these artifacts as you work through the six milestones. Add tools only when a question calls for them.
 
@@ -220,9 +220,10 @@ The first month previews the investigation. Reuse these artifacts as you work th
 
 ### 2. Build the home SOC
 
-- [ ] Send Windows Event Logs, Sysmon and Linux authentication events to Wazuh. Verify timestamps and trace a known test event from source to dashboard. Add Suricata for network alerts if useful.
+- [ ] Start the 60-day Splunk Enterprise trial only when the SENTINEL logging lab is ready. Keep the lab isolated and limit ingestion to 500 MB per day. Send Windows Event Logs, Sysmon and Linux authentication events to Splunk Enterprise. Verify timestamps and trace a known test event from source to dashboard. Add Suricata for network alerts if useful.
 - [ ] Write two detections, one for an unexpected service connection and one for a lab service stopping. Test each against a known event and a normal control. Document false positives and the triage decision.
-- [ ] Save the telemetry map, rules and triage notes. Review patching, host firewalls, least privilege and MFA. Compare Elastic or Splunk later if a query warrants it.
+- [ ] Save the telemetry map, rules and triage notes. Review patching, host firewalls, least privilege and MFA. Save the Search Processing Language (SPL) searches used to compare normal activity with the test event. Build a dashboard and verify the alert fires only under the intended conditions.
+- [ ] After the initial training, set up Wazuh for ongoing endpoint monitoring and automated alerts. After the trial, use Splunk Free for manual SPL practice only in an isolated lab. It lacks authentication and automated alerting.
 
 ### 3. Analyze communications metadata and device continuity
 
