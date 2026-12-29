@@ -4,19 +4,19 @@ A living portfolio documenting the design, deployment, security, automation, and
 
 ## Current Status — 2026-12-28
 
-**Current focus: Stage 3 — network security and packet analysis.** The infrastructure and the first isolated lab are built; the learner-owned ARP/ICMP packet-capture exercise remains outstanding.
+**Current focus: Stage 3 — network security and traffic analysis.** Lesson 1 is complete: isolated lab construction, basic isolation checks, ARP/ICMP packet capture, local baseline snapshots, and documentation. Next: traffic interpretation and authorized Nmap reconnaissance.
 
 | Milestone | Current state | Evidence |
 | --- | --- | --- |
 | Raspberry Pi NAS, SMB and Plex | Core operational | [NAS/Plex build log](docs/build-log-2026-10-14-nas-plex.md) |
 | Proxmox virtualization and ORACLE local AI | Core infrastructure deployed | Automation milestone below; advanced local-AI integration not fully verified |
 | Stage 2.5 — n8n / Telegram automation | **Training milestone complete**; operational hardening pending | [2026-12-28 automation log](docs/build-log-2026-12-28-stage2-automation.md) |
-| Stage 3 Lesson 1 — isolated lab | **Built and basic isolation validated**; packet capture pending | [2026-12-28 lab log](docs/build-log-2026-12-28-stage3-isolated-lab.md) |
+| Stage 3 Lesson 1 — isolated lab | **Completed**; packet capture and baseline snapshots reported | [2026-12-28 lab log](docs/build-log-2026-12-28-stage3-isolated-lab.md) |
 | Independent backups and restores | Not complete | Same-host automation backup exists; separate secure backup and restore testing remain |
 
 ### Next hands-on exercise
 
-Use the two minimal Debian guests on a standalone Proxmox Linux bridge to capture and explain **ARP + ICMP** with tcpdump. Then move to Nmap, Wireshark and network investigation, reinforced with selected TryHackMe / HTB Academy exercises. The guests' actual IP addresses and home-network details are deliberately kept in private documentation.
+Review the completed **ARP/ICMP** capture in Wireshark (or with tcpdump), then investigate **TCP/UDP traffic** and introduce limited **Nmap** scanning against the two owned isolated Debian guests. Reinforce concepts through selected TryHackMe / HTB Academy modules in their own authorized environments. Actual IP addresses and home-network details remain in private documentation.
 
 **Training rule:** Build → Understand → Capture evidence → Investigate → Document. Learn new languages and tools when an active lab project calls for them; do not wait for perfect homelab automation to begin cybersecurity training.
 
@@ -52,7 +52,7 @@ The [**Cybersecurity Hardware & Tooling Curriculum**](docs/cybersecurity-hardwar
 - **Lab compute** — Dell OptiPlex 7060 running Proxmox virtualization, local AI, and a separate internal-only training bridge.
 - **Automation (planned):** Home Assistant and narrowly scoped agent integrations.
 - **Development:** Python, Git, APIs.
-- **Security lab:** Segmented Debian training VMs and baseline connectivity checks are established; packet analysis and detection exercises are next.
+- **Security lab:** Two isolated Debian training VMs, basic segmentation checks, ARP/ICMP capture, and local baseline snapshots are complete; deeper packet interpretation and reconnaissance are next.
 
 ## Repository Structure
 
@@ -74,4 +74,4 @@ Do not commit passwords, API keys, tokens, public IP addresses, private home add
 
 - [2026-10-14 — Raspberry Pi NAS and Plex](docs/build-log-2026-10-14-nas-plex.md)
 - [2026-12-28 — Stage 2.5 automation milestone](docs/build-log-2026-12-28-stage2-automation.md)
-- [2026-12-28 — Stage 3 isolated network setup](docs/build-log-2026-12-28-stage3-isolated-lab.md)
+- [2026-12-28 — Stage 3 Lesson 1: isolated lab, first PCAP and snapshots](docs/build-log-2026-12-28-stage3-isolated-lab.md)
