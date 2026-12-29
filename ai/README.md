@@ -1,72 +1,74 @@
 # Local AI Assistant and Agents
 
-## Next Project — Local Cybersecurity Tutor
+I use this section to document the local AI infrastructure I've built and the agents I may develop as my cybersecurity projects create practical needs.
 
-This project is **Track 1** of the [complete Techie homelab curriculum](../docs/learning-agenda.md), ahead of all cybersecurity lab exercises. That curriculum also documents the full Pwnagotchi/Wi-Fi, blue/red/purple, RF/SDR, privacy, home automation and embedded-hardware plan.
+## Current status — deployed infrastructure
 
-**Priority as of 2026-10-14:** Complete the local AI assistant **before** beginning the cybersecurity training labs. NAS and Plex are now operational on the Raspberry Pi 5.
+I deployed my local AI services on a Dell OptiPlex running Proxmox, separate from the Raspberry Pi NAS and Plex workload. My Ubuntu guest runs Ollama and Open WebUI. I previously tested a GPU-primary model route through my Windows workstation with a CPU fallback on the Dell.
 
-- **Compute target:** Dell OptiPlex 7060, separate from NAS workloads.
-- **First check:** Confirm actual CPU, RAM, GPU, and free storage before selecting runtime, quantization, or model.
-- **Function:** Private, locally running tutoring assistant for cybersecurity learning, explanations, quizzes, and authorized lab planning; prefer local notes and documentation for retrieval.
-- **Architecture:** Start with local chat/RAG; add carefully permissioned tools only if useful, with explicit approval for changes.
-- **Offline goal:** After downloading and preparing required software/models, normal tutoring should not require a cloud API.
-- **Acceptance test:** An interactive session answers study questions, references local notes, and remains available with outside internet disconnected.
+I also deployed a separate n8n automation environment and completed scheduled health-check and Telegram notification exercises. Those results are documented in my [Stage 2.5 build log](../docs/build-log-2026-12-28-stage2-automation.md).
 
+**What I have not yet verified:** I have not documented a successful end-to-end offline tutor using a private study library, or a working remote Ollama API integration from n8n. A healthy Open WebUI response is not proof that those functions work. I am not claiming that a full agent framework or autonomous remediation system is deployed.
 
-This section tracks AI-agent experiments for the homelab.
+I started the [Stage 3 isolated network lab](../docs/build-log-2026-12-28-stage3-isolated-lab.md) after reaching a useful infrastructure milestone. I no longer treat completion of every AI feature as a prerequisite for learning cybersecurity.
 
-## Goals
+## My learning goals (planned)
 
-- Build useful agents that interact with home infrastructure
-- Keep agents local-first where practical
-- Use read-only access by default
-- Require explicit approval for destructive or privileged actions
-- Separate credentials and permissions per agent
-- Log every action agents take
+I want to develop an offline-capable cybersecurity tutor that can:
 
-## Planned Agents
+- Explain Linux, networking, packet analysis, programming, and security concepts.
+- Quiz me and provide progressively stronger hints instead of immediately giving answers.
+- Reference my selected local notes and training documents, with clear attribution.
+- Review sanitized lab notes and help me identify gaps in my reasoning.
+- Operate without a cloud inference service once I have the required local models and documents.
+- Use read-only access by default and request explicit approval for privileged changes.
 
-### Infrastructure Agent
-Read system health from Proxmox, the NAS, Docker services, and Home Assistant.
+I will test these capabilities independently and document actual evidence before labeling them complete. An offline test with local documents remains **planned**.
 
-### Home Automation Agent
-Interact with Home Assistant through allowlisted actions and summarize Ring/Home Assistant events.
+## Agent concepts (planned, not deployed)
 
-### Media Agent
-Help manage the currently running Plex library and possible future Jellyfin/Immich metadata, duplicates, and storage growth.
+### Infrastructure agent
 
-### Privacy Agent
-Track privacy tasks without storing sensitive secrets in GitHub.
+I may give a narrowly scoped agent read-only access to selected Proxmox, NAS, and Docker health information.
 
-### Security Analyst Agent
-Analyze approved Wazuh, Sysmon, Suricata, and network telemetry.
+### Home automation agent
 
-### Recovery Agent
-Assist with backup verification and disaster-recovery exercises.
+I may integrate allowlisted Home Assistant actions and selected Ring or Home Assistant event summaries if I deploy those services.
 
-## Safety Architecture
+### Media agent
 
-Agents should never receive unrestricted root or shell access.
+I may add read-only Plex inventory and storage-growth reporting, and later consider Jellyfin or Immich metadata tools.
 
-Prefer narrowly scoped functions such as:
+### Privacy agent
 
-- get_proxmox_status()
-- get_nas_health()
-- get_recent_camera_events()
-- check_backups()
-- start_lab_vm()
-- stop_lab_vm()
+I may use local checklists and sanitized privacy logs without storing secrets in GitHub.
 
-Any action that deletes data, changes firewall rules, exposes services, changes access control, or modifies security settings should require explicit human approval.
+### Security analyst agent
 
-## Future Stack
+I plan to experiment with reviewing permitted Wazuh, Sysmon, Suricata, or network telemetry as those tools enter my lab.
 
-- Local LLM runtime
-- Python agent services
-- Home Assistant API
-- Proxmox API
-- NAS health checks
-- Docker API
-- Wazuh/Sysmon/Suricata data
-- Structured audit logs
+### Recovery agent
+
+I may build backup-verification and recovery-assistance exercises. I will not give an AI model unrestricted remediation privileges.
+
+## My safety rules
+
+I keep agents narrowly permissioned. I will not give them blanket root or shell access, or expose personal NAS contents unnecessarily. I plan to use independent authorization and action-specific approval for any operation that changes data, permissions, network exposure, security settings, or service state.
+
+Possible read-only/allowlisted tool interfaces **to evaluate later**:
+
+```text
+get_proxmox_status()
+get_nas_health()
+check_backups()
+start_lab_vm()       # approval required
+stop_lab_vm()        # approval required
+```
+
+These are **illustrative future interfaces**, not claims that these functions currently exist.
+
+## Future technologies to evaluate
+
+I may use Python services, narrowly scoped Proxmox and NAS APIs, Home Assistant, structured audit logs, and SIEM telemetry if a hands-on exercise requires them. My default approach is to implement the smallest working, verifiable tool rather than build an elaborate agent platform in advance.
+
+I keep network addressing, API keys, access tokens, passwords, private source data, and operational recovery details outside this public repository.
