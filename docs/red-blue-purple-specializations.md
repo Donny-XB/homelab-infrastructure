@@ -1,15 +1,15 @@
 # Techie Cybersecurity — Advanced Red, Blue, and Purple Team Specializations
 
-**Status:** Planned curriculum expansion · learning priorities updated 2026-10-25  
-**Sequence:** Build the offline-capable AI cybersecurity tutor on the Dell OptiPlex 7060 **first**. The modules here begin after that milestone and can be explored in any order that fits the lab's resources and the user's interests.
+**Status:** My planned advanced specialization curriculum · priorities updated October 25, 2026.  
+**Sequence:** I have built an isolated Proxmox network lab and completed its first packet-capture exercise. I will work toward deeper security investigations as skills and lab capacity allow. A fully verified offline AI tutor remains a separate goal, **not** a prerequisite for the training I've already started.
 
-This is a hands-on, investigation-oriented curriculum. Rather than collecting tools, each module asks: **What am I trying to understand? What can I observe? How would I verify it? How would I improve a system?**
+I use this as a hands-on, investigation-oriented plan rather than a list of tools to collect. For each future module, I ask: **What am I trying to understand? What can I observe? How would I verify it? How would I improve a system?**
 
 See [Complete Learning Curriculum](learning-agenda.md), especially its Linux/network foundations, Blue Team, Red/Purple Team, and Pwnagotchi/Wi-Fi modules. This guide **extends** those tracks; it does not replace them.
 
 ## Complementary Cybersecurity Hardware Track
 
-See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-toolkit.md) for hardware-focused Red/Blue/Purple exercises involving Flipper Zero, Proxmark3, RFID/NFC, Pwnagotchi, Wi-Fi Pineapple, RTL-SDR/HackRF, USB Rubber Ducky, O.MG Cable, LAN Turtle, embedded debugging and a cyberdeck. Its equipment is optional, selected only when the underlying protocol and test environment justify it. The **local AI tutor remains the next build**, before cybersecurity labs.
+See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-toolkit.md) for hardware-focused Red/Blue/Purple exercises involving Flipper Zero, Proxmark3, RFID/NFC, Pwnagotchi, Wi-Fi Pineapple, RTL-SDR/HackRF, USB Rubber Ducky, O.MG Cable, LAN Turtle, embedded debugging and a cyberdeck. Its equipment is optional, selected only when the underlying protocol and test environment justify it. I will improve my local AI tutor when a real training use case justifies it; I am already conducting cybersecurity labs.
 
 ## Operating rules and progression
 
@@ -18,7 +18,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 - **No live malware on normal systems.** Malware analysis is performed in a genuinely isolated environment, initially using static samples, benign simulations and training datasets.
 - **Separate roles.** Use a dedicated lab identity rather than reusing administrator or personal SMB credentials; keep evidence sanitized.
 - **Work with evidence.** Capture baselines, observations, false positives, defensive changes and a retest for every significant exercise.
-- **Learning order:** *local AI tutor* → basic virtual network and telemetry → threat hunting and detection engineering → safe adversary simulation → forensics/purple-team validation → specialty tracks.
+- **My progression:** Isolated network lab and traffic capture (started) → threat hunting and detection engineering (planned) → safe adversary simulation → forensics/purple-team validation → specialty tracks. I will expand the local AI tutor alongside these activities when useful.
 - **Hardware reality:** A Dell OptiPlex 7060 may not have RAM/CPU capacity for multiple simultaneous VMs or heavyweight SIEMs; measure it before selecting tools and reduce the lab footprint as needed.
 
 ## Module overview
@@ -68,11 +68,11 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Deliverables:** Hunt hypothesis, query notebook, baseline description, timeline, findings, blind spots, and one candidate detection rule.
 
-**Complete when:** You can explain why an event is or is not suspicious, independently of whether a SIEM raised an alert.
+**My completion check:** I can explain why an event is or is not suspicious, independently of whether a SIEM raised an alert.
 
 ## A2 — Adversary Emulation
 
-**Central question:** Can we safely reproduce and observe behaviors described in real intrusions?
+**My central question:** Can I safely reproduce and observe behaviors described in real intrusions?
 
 **Learning objectives**
 - Distinguish an indicator from a tactic, technique and procedure (TTP).
@@ -106,11 +106,11 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Deliverables:** Detection-as-code repository section, test fixtures, detection rationale, false-positive catalog, triage checklist and a versioned change log.
 
-**Complete when:** A detection is tested with both positive and negative cases and another learner could reproduce your result.
+**My completion check:** I test a detection with positive and negative cases and document enough detail for another learner to reproduce my result.
 
 ## A4 — Digital Forensics & Incident Response (DFIR)
 
-**Central question:** What happened, how do we prove it, and how should we recover?
+**My central question:** What happened, how can I prove it, and how should I recover?
 
 **Learning objectives**
 - Understand acquisition, integrity hashing, event chronology, evidence handling and chain of custody.
@@ -129,7 +129,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 ## A5 — Malware Analysis & Reverse Engineering
 
-**Central question:** What does an unknown program do, and how can we detect its behavior?
+**My central question:** What does an unknown program do, and how can I detect its behavior?
 
 **Learning objectives**
 - Learn executable structure, strings, metadata, imports, hashing and signing concepts.
@@ -140,11 +140,11 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Tools / references:** Ghidra, Detect It Easy, strings/file/sha256 utilities, Procmon and Process Explorer on an isolated test VM, Wireshark with safe simulated traffic, YARA; benign training binaries and purpose-built samples first.
 
-**Hands-on lab:** Compile a small benign program that writes a file and makes a documented local test request. Inspect it statically, analyze it in a detached sandbox, document expected vs observed behavior, and write a YARA rule matching your own program (with false-positive test cases).
+**Hands-on lab:** Compile a small benign program that writes a file and makes a documented local test request. Inspect it statically, analyze it in a detached sandbox, document expected vs observed behavior, and write a YARA rule matching my own training program (with false-positive test cases).
 
 **Deliverables:** Static/dynamic analysis notes, annotated control-flow observations, sample hash, behavioral summary and a defensive detection rule.
 
-**Complete when:** You can describe a program's observable behavior without executing unknown code on a personal or NAS system.
+**My completion check:** I can describe a program's observable behavior without executing unknown code on my personal devices or NAS.
 
 ## A6 — Active Directory & Identity Security
 
@@ -163,11 +163,11 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Deliverables:** Identity topology diagram, OU/group policy plan, least-privilege review, authentication event map and remediation checklist.
 
-**Complete when:** You can explain domain authentication flows, detect test account anomalies and demonstrate reduced privilege without breaking business-as-usual test workflows.
+**My completion check:** I can explain domain authentication flows, detect test account anomalies, and demonstrate reduced privilege without disrupting normal test workflows.
 
 ## A7 — Web and API Security Testing
 
-**Central question:** Do our web services enforce their own security rules correctly?
+**My central question:** Do the web services in my test lab enforce their security rules correctly?
 
 **Learning objectives**
 - Understand HTTP methods/status codes, sessions, cookies, TLS, authentication vs authorization, CSRF, CORS, input validation, REST/JSON and API access control.
@@ -181,7 +181,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Deliverables:** Scoped test plan, endpoint map, findings with evidence, severity rationale, remediation and retest note.
 
-**Complete when:** You can explain the control that failed and demonstrate that the specific test case is addressed.
+**My completion check:** I can explain which control failed and demonstrate that my change addresses the test case.
 
 ## A8 — Cloud Security (AWS-focused)
 
@@ -199,7 +199,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Deliverables:** IAM least-privilege policy analysis, architecture/threat model, audit interpretation and deletion/cost checklist.
 
-**Complete when:** You can reason about least privilege and audit trails without exposing a real cloud account or leaving unintended billable resources.
+**My completion check:** I can explain least privilege and audit trails without exposing a personal cloud account or leaving unintended billable resources.
 
 ## A9 — Deception Engineering
 
@@ -232,7 +232,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 **Tools / references:** MITRE ATT&CK, CISA advisories, publicly documented threat reports, MISP/OpenCTI concepts, STIX examples and Sigma.
 
-**Hands-on lab:** Select a public threat report and produce a one-page profile: attack sequence, ATT&CK mapping, evidence strength, relevant controls, and two testable hunting hypotheses for your *own* environment.
+**Hands-on lab:** Select a public threat report and produce a one-page profile: attack sequence, ATT&CK mapping, evidence strength, relevant controls, and two testable hunting hypotheses for my *own* authorized environment.
 
 **Deliverables:** Source bibliography, ATT&CK technique matrix, confidence notes, prioritized detection backlog and defensible intelligence brief.
 
@@ -240,7 +240,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 ## A11 — DevSecOps and Software Supply Chain
 
-**Central question:** Can we keep security controls running while code moves from development into deployment?
+**My central question:** Can I keep security controls running while code moves from development into deployment?
 
 **Learning objectives**
 - Understand CI/CD, code review, branches, reproducible builds, dependency risks, SBOMs and code signing concepts.
@@ -258,7 +258,7 @@ See the [Cybersecurity Hardware & Tooling Curriculum](cybersecurity-hardware-too
 
 ## A12 — Breach & Attack Simulation (BAS)
 
-**Central question:** Do our controls still detect the agreed-upon scenarios over time?
+**My central question:** Do my controls still detect the agreed-upon scenarios over time?
 
 **Learning objectives**
 - Compare BAS, adversary emulation and full penetration testing; understand their different goals.
@@ -313,7 +313,7 @@ Also study the **Pyramid of Pain**, detection lifecycle, and a **hypothesis-driv
 - **AD security:** Add synthetic domain login and group-policy events.
 - **Deception:** Introduce a decoy account or controlled mock service and compare signal quality.
 - **Cloud:** Replicate the analytic problem using sample CloudTrail/IAM records.
-- **AI tutor:** Ask the local model to teach terms, explain sanitized logs, quiz your reasoning, and evaluate the written report. Do **not** let it run privileged or offensive actions autonomously.
+- **AI tutor (planned):** I may ask my local model to explain terms, review sanitized logs, quiz my reasoning, and critique my report. I will not permit it to execute privileged or offensive actions autonomously.
 
 ### Required capstone artifacts
 
@@ -329,7 +329,7 @@ Also study the **Pyramid of Pain**, detection lifecycle, and a **hypothesis-driv
 
 ## Learning progression and lightweight check-ins
 
-**Stage A — Prerequisites:** AI tutor, Linux/Windows fundamentals, basic network isolation, snapshots and logging.
+**Stage A — Foundations:** I have begun with Linux/network fundamentals, isolated virtual networking and snapshots. I will add logging and use my AI tutor when its relevant capabilities are verified; the full AI tutor is not a mandatory gate.
 
 **Stage B — First investigations (recommended):** A1 Threat Hunting → A3 Detection Engineering → A2 Adversary Emulation → A4 DFIR. These can be alternated rather than completed linearly.
 
@@ -340,8 +340,6 @@ Also study the **Pyramid of Pain**, detection lifecycle, and a **hypothesis-driv
 **Stage E — Breadth and integration:** Short wireless/SDR/embedded working-knowledge demonstrations; one A8 cloud IAM/logging exploration; optional A9/A11 only if useful.
 
 **Stage F — Capstone:** One Red → Blue → Hunt → DFIR → Purple investigation; repeat or extend with web/CTI/AI security scenarios.
-
-**Stage E — Capstone:** One Red → Blue → Hunt → DFIR → Purple investigation; repeat with new scenarios or the separately planned wireless/RF curriculum.
 
 **Per-module reflection questions**
 - What surprised me? What was my hypothesis?
@@ -355,4 +353,4 @@ Also study the **Pyramid of Pain**, detection lifecycle, and a **hypothesis-driv
 
 ---
 
-> **Return point:** Maintain ORACLE and the isolated THE FORGE lab as prerequisites; begin hands-on networking/reconnaissance and threat-hunting work when the environment is ready. No fixed study calendar, and no need to master every supporting topic before building.
+> **My return point:** I will maintain ORACLE and the isolated Proxmox lab while progressing from my completed first packet capture to network reconnaissance and, later, threat hunting. I use no fixed study calendar and do not require mastery of every supporting topic before building.
