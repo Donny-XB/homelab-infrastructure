@@ -1,41 +1,47 @@
 # Build Log — 2026-12-28: Stage 2.5 Automation
 
-**Status:** Training milestone completed; operational hardening remains.
+**Status:** I completed the automation training milestone. Operational hardening and recovery verification remain outstanding.
 
 ## Scope
-Created and exercised a self-hosted automation stack using Proxmox, a Debian LXC guest, Docker Compose, n8n, Telegram, and local AI infrastructure. The purpose was to learn application health checks, scheduling, notifications, approvals, and safe operations—not to claim a production-grade self-healing system.
 
-## Verified results
-- An n8n workflow monitoring the NAS administration webpage was published on a **15-minute schedule**.
-- One scheduled healthy execution succeeded, and labeled synthetic failure and recovery alerts were delivered to Telegram.
-- A separate, **inactive** manual incident draft generated a synthetic failure, requested Telegram approval, and reported **simulated** recovery after approval. No real host or service was restarted; the approval flow was not independently validated.
-- An earlier general approval dry run covered rejection, but the incident-specific run did not.
-- The automation guest and local-AI guest have **start-at-boot enabled**. A full hypervisor reboot test was **not** performed.
-- n8n operates as a nonprivileged application user, and its published editor endpoint is loopback-bound. Sensitive configuration files have restrictive permissions.
-- A same-host container backup was created. Offline SQLite integrity validation returned **OK** and found **five workflows**; the archived encryption key matched the running configuration without disclosing the key.
+I developed a self-hosted automation training environment using Proxmox, a Debian LXC guest, Docker Compose, n8n, Telegram, and my local AI infrastructure. My goal was to learn scheduling, health checks, notifications, approval workflows, and safe recovery design—not to claim a production-grade self-healing system.
 
-## Important limitations
-- The NAS monitor checks the **web administration endpoint only**, not disk health, storage capacity, SMB availability, or a stalled Plex process.
-- The incident simulation is **not** evidence of automated recovery or independent approval enforcement.
-- The backup is **on the same host**, predates the final incident-draft changes, and has not passed an isolated full restore and credential-decryption test.
-- The remote approval callback is dependent on a **workstation-local SSH tunnel**; phone or remote operation was not established.
-- A Proxmox API credential was **not** created; privileged hypervisor control was not implemented.
-- The remote Ollama API connection from automation was **not verified**. Open WebUI health alone does not establish end-to-end local-AI integration.
-- External firewall reachability, an actual host reboot, and an independent monitor for hypervisor failures remain unverified.
+## What I verified
 
-## Safety and controls
-- Keep management interfaces off the public Internet.
-- Require an authenticated, action-specific and independently validated approval before any disruptive remediation.
-- Do not grant Telegram or an AI model unrestricted shell, Docker, or hypervisor privileges.
-- Store backups and encryption keys securely; maintain an **off-host protected copy** and perform a non-disruptive restore test before treating the backup as recoverable.
-- Do not publish credentials, internal addresses, private backups, authorization IDs, or live infrastructure configuration.
+- I published an n8n workflow that checks the NAS administration web page every **15 minutes**. I observed a successful scheduled healthy execution.
+- I successfully delivered labeled **synthetic failure and recovery** notifications through Telegram.
+- I tested an **inactive manual incident draft** that generated a synthetic failure, sent an approval request, and reported **simulated recovery** after approval. It did **not** change or restart a real service, and the approval was **not independently validated**.
+- I tested rejection in an earlier general approval dry run, but **not** during that specific incident exercise.
+- I enabled **start at boot** for the automation and local AI guests, although I did **not** perform a complete hypervisor reboot test.
+- I verified that n8n runs as a nonprivileged application user, its editor endpoint is loopback-bound, and sensitive configuration files have restrictive permissions.
+- I created a **same-host guest backup**. An offline SQLite integrity test returned **OK** and showed **five workflows**. I also confirmed that the archived encryption key matched the running container without displaying the key.
 
-## Training takeaway
-Practiced Dockerized service management, network reachability testing, scheduled workflows, HTTP health checks, Telegram integration, synthetic failure/recovery exercises, secrets handling, and backup verification. The next priority is hands-on packet analysis in the isolated lab; advanced remediation and monitoring are deliberately deferred.
+## Limitations I have not resolved
 
-## Deferred operations checklist
-- [ ] Protected off-host backup and isolated restore test.
-- [ ] Audit firewall exposure and access controls.
-- [ ] Test start-at-boot after a planned host reboot.
-- [ ] Replace workstation-only approval callback with a secure, independently verified mechanism before real remediation.
-- [ ] Add application-level Plex and independent hypervisor monitoring when there is a practical use case.
+- The scheduled monitor checks the **NAS web administration page only**. It does not validate storage capacity, SMART disk health, SMB access, or a frozen Plex application.
+- My incident exercise demonstrated a **simulation**, not actual remediation or independent approval enforcement.
+- My backup remained on the **same physical host**, preceded the final incident-draft changes, and has not been fully restored to an isolated guest with credentials decrypted.
+- The callback for the tested approval flow depends on a **workstation-local SSH tunnel**. I did not establish mobile or remote approval access.
+- I did **not** create a Proxmox API credential or automate privileged hypervisor actions.
+- I have **not verified** remote Ollama API access from n8n. An Open WebUI health response does not prove end-to-end AI integration.
+- I have not completed a public-exposure firewall audit, a full host reboot test, or independent monitoring for hypervisor outages.
+
+## Security rules I am following
+
+I keep management interfaces off the public Internet and avoid exposing n8n directly. Before I perform real recovery operations, I will require authenticated, independent, action-specific authorization.
+
+I will not grant a Telegram bot or AI model unrestricted shell, Docker, or hypervisor privileges. I protect credentials and encryption keys outside public documentation and plan to create a **protected off-host backup** with a verified isolated restore.
+
+## Skills I practiced
+
+I worked with container service management, service reachability, HTTP health checks, scheduled workflows, Telegram APIs, synthetic incident handling, basic credential safeguards, and backup validation.
+
+## Operational follow-up (planned, not complete)
+
+- [ ] Store a protected off-host backup and validate a full isolated restoration.
+- [ ] Audit firewall exposure and management access controls.
+- [ ] Test automatic guest startup during a planned host reboot.
+- [ ] Replace the workstation-dependent callback with a secure independently checked approval design before real remediation.
+- [ ] Add Plex application checks and independent hypervisor monitoring if future exercises require them.
+
+For training purposes, I moved on to [Stage 3](build-log-2026-12-28-stage3-isolated-lab.md), while keeping these operational tasks clearly documented.
