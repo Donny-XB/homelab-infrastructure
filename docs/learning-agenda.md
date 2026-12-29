@@ -3,7 +3,7 @@
 **Living roadmap | Blue Team and digital network intelligence integrated December 27, 2026**
 **Philosophy:** This is a playground of hands-on projects, not a rigid productivity schedule. Follow curiosity, take breaks, and record what was learned. The suggested progression gives each experiment a useful foundation without requiring a strict calendar.
 
-> **Current priority** — Finish the homelab and ORACLE local AI build. Once both are ready, begin [SENTINEL](#sentinel), the first cybersecurity specialization. Its 30-day plan starts then.
+> **Current priority (2026-12-28)** — Stage 3 has begun. Complete the learner-owned ARP/ICMP packet capture on the isolated Proxmox lab, then study Wireshark, Nmap and traffic investigation. Stage 2.5 automation is closed for training purposes, with real remediation, independent monitoring, off-host backup and full restore testing still deferred. Use [SENTINEL](#sentinel) as the broader network-security/Blue Team specialization path, not as a prerequisite to the first capture.
 
 ## Current status and priority
 
@@ -15,9 +15,9 @@
 | Docker + Plex media server | **Operational** | Local and remote media playback confirmed |
 | Independent NAS backup | **Deferred** | Obtain a *separate physical drive*; do **not** use the Windows PC as the substitute backup destination |
 | Email alert notifications | **Deferred / optional** | Not required for current NAS operation |
-| Homelab build | **In progress** | Check THE FORGE, COMMS and automation against the intended setup. Document remaining work and verify the finished setup. |
-| ORACLE local AI | **In progress** | Build on Ollama in the Ubuntu VM and the existing n8n approval workflow. Finish the local model setup and test it with local notes offline. |
-| SENTINEL | **Queued after both builds** | Start the 30-day plan with network characterization. |
+| Homelab and automation core | **Stage 2.5 training complete; operations ongoing** | Scheduled n8n check and Telegram synthetic alerts tested; [automation build log](build-log-2026-12-28-stage2-automation.md) identifies hardening gaps. |
+| ORACLE local AI | **Deployed; further integration not yet verified** | Open WebUI health was checked, but Ollama access from automation, offline knowledge-base tutoring and full agent integration remain unverified. |
+| Stage 3 Lesson 1 — isolated lab | **Setup validated; learner exercise pending** | Two minimal Debian guests on an isolated Linux bridge ping successfully and show no configured external route. [Lab build log](build-log-2026-12-28-stage3-isolated-lab.md). |
 | Home automation, privacy, SDR/RF, satellite, hardware hacking and mission control | **Exploration tracks** | No fixed deadlines |
 
 ## Personalized cybersecurity learning depths (updated 2026-12-27)
@@ -62,7 +62,7 @@
 
 ### Practical cybersecurity project sequence (flexible, not a timetable)
 
-1. **Finish the homelab and local AI build.** Complete the remaining work on COMMS, THE FORGE and ORACLE. Use the Track 1 offline test to verify the local model and tutor workflow.
+1. **Use the established isolated lab.** Stage 2.5 infrastructure and automation have reached a practical training stopping point; operational hardening remains tracked separately. The immediate task is a learner-owned ARP/ICMP packet capture, explanation and sanitized write-up.
 2. **Network characterization (SENTINEL phase 1).** Use a lab diagram, service inventory and Wireshark to explain expected traffic.
 3. **[SENTINEL](#sentinel) phases 2–6.** Combine monitoring, digital network intelligence, CTI, hunting, DFIR and human-reviewed automation in one investigation.
 4. **SPECTRE + web security:** Practice scoped adversary simulation and a tiny website/API with HTML/JavaScript/PHP/SQL; verify vulnerabilities and fixes inside a disposable lab.
