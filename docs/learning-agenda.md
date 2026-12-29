@@ -1,9 +1,9 @@
 # Techie Homelab — Complete Learning Curriculum
 
 **Living roadmap | Blue Team and digital network intelligence integrated December 27, 2026**
-**Philosophy:** This is a playground of hands-on projects, not a rigid productivity schedule. Follow curiosity, take breaks, and record what was learned. The suggested progression gives each experiment a useful foundation without requiring a strict calendar.
+**My philosophy:** I use this curriculum as a playground of hands-on projects, not a rigid productivity schedule. I follow my curiosity, take breaks when appropriate, and document what I learn. The suggested progression helps me build useful foundations without imposing a fixed calendar. Unless labeled as completed, the exercises below are **my plans**, not claims of finished work.
 
-> **Current priority (2026-12-28)** — **Stage 3 Lesson 1 completed.** The isolated Proxmox lab was built, basic isolation checked, ARP/ICMP packets captured, and local snapshots documented. Next: review the recorded packets in Wireshark, study TCP/UDP behaviors, and perform bounded Nmap discovery of owned lab guests. Stage 2.5 is closed for training purposes; operational hardening remains separately documented. [SENTINEL](#sentinel) is the broader network-security/Blue Team specialization.
+> **My current priority (2026-12-28)** — I completed **Stage 3 Lesson 1**: I built the isolated Proxmox lab, checked its basic isolation, recorded ARP/ICMP traffic, and documented my local snapshots. Next, I plan to review the capture in Wireshark, study TCP/UDP behavior, and conduct limited Nmap discovery against my owned lab guests. I closed Stage 2.5 for training purposes while retaining its documented operational work. [SENTINEL](#sentinel) is my wider network-security/Blue Team specialization.
 
 ## Current status and priority
 
@@ -22,7 +22,7 @@
 
 ## Personalized cybersecurity learning depths (updated 2026-12-27)
 
-**The rule: build for a real use case, learn only the supporting theory/language needed now, and specialize by interest.** These are priorities, not deadlines or a requirement to master every tool. The NAS, ORACLE, THE FORGE, REEL and security lab provide a continuous set of practical use cases.
+**My rule: I build for a real use case, learn supporting theory and languages only when needed, and specialize by interest.** These are my priorities, not deadlines or a requirement to master every tool. The NAS, ORACLE, THE FORGE, REEL and security lab provide a continuous set of practical use cases.
 
 | Cybersecurity subject | Depth | Expected hands-on outcome |
 | --- | --- | --- |
@@ -38,9 +38,9 @@
 | Cloud security | **JUST EXPLORE** | Do one small sandbox IAM/logging/misconfiguration exercise; decide later whether to go deeper |
 
 **How much is enough?**
-- **GO DEEP:** Revisit the subject through multiple connected projects; understand principles, troubleshoot independently, compare offensive/defensive evidence, and publish a substantial sanitized case study. Depth is practical, not encyclopedic.
-- **WORKING KNOWLEDGE:** Learn core vocabulary and operating principles; complete one or two manageable, safe demos; record what interests you. More equipment or further study is optional.
-- **JUST EXPLORE:** Get a short orientation and one small practical exercise; keep a brief reflection. No large deployment or full certification track unless curiosity changes.
+- **GO DEEP:** I revisit a subject through multiple connected projects, troubleshoot independently, compare offensive and defensive evidence, and publish a substantial sanitized case study. I measure depth by practical ability, not encyclopedic coverage.
+- **WORKING KNOWLEDGE:** I learn the vocabulary and underlying principles, complete one or two safe demonstrations, and record what interests me. More equipment or deeper study remains optional.
+- **JUST EXPLORE:** I take a short orientation, complete one small practical exercise, and reflect on whether I want to continue. No large deployment or certification commitment unless my interests change.
 - Supporting disciplines (identity/Active Directory, detection engineering, Purple Team methods, DevSecOps, etc.) enter **only as needed** for the seven deeper specializations. Their presence in the detailed reference syllabus does not make all modules mandatory.
 - After any first demo, mark **Continue / Park / Promote**. Curiosity can move any subject into deeper study later.
 
@@ -58,7 +58,7 @@
 | RF / hardware mini-labs | Python for signal/data work; C/firmware concepts only if the chosen owned hardware project actually requires them |
 | Cloud taste test | Basic IAM, cloud logging and minimal CLI/API concepts; no commitment to a full cloud curriculum |
 
-**Other languages:** Java is an elective if Android/Java enterprise analysis becomes a real project; TypeScript is optional for larger JS apps. Do not split each language into a separate prerequisite course. The default cycle is **Build → Understand → Observe → Test in authorized scope → Defend → Document → Decide whether to deepen**.
+**Other languages:** I will learn Java if an Android/Java enterprise project requires it, or TypeScript for a larger JS project when useful. I do not require myself to finish separate language courses in advance. My default cycle is **Build → Understand → Observe → Test in authorized scope → Defend → Document → Decide whether to deepen**.
 
 ### Practical cybersecurity project sequence (flexible, not a timetable)
 
@@ -78,17 +78,17 @@ These numbered stages describe sensible dependencies, **not** fixed dates or a g
 
 ## Curriculum method
 
-For each module, record four things in GitHub:
-1. **Understand:** Explain the technology in your own words and draw its place in the architecture.
-2. **Build:** Complete an exercise on owned hardware, authorized systems, or offline/simulated data.
-3. **Observe:** Save sanitized commands/configuration, expected and actual results, failures, and fixes.
-4. **Demonstrate:** Produce a working feature, repeatable test, diagram, detection, or short explanation.
+For each module, I document four things in GitHub:
+1. **Understand:** I explain the technology in my own words and show where it fits in the architecture.
+2. **Build:** I complete an exercise on my own hardware, an authorized system, or simulated/offline data.
+3. **Observe:** I save sanitized commands, expected and actual results, failures, and fixes.
+4. **Demonstrate:** I produce a working feature, reproducible test, diagram, detection, or explanation.
 
 **Completion labels:** Not started → Exploring → Working demo → Documented → Revisited. A working demo is useful even if it is not a full polished project. Projects can overlap.
 
-**Documentation template:** Objective; hardware/software; prerequisites; architecture; setup steps; test cases; evidence; issues; lessons; security considerations; future improvements. Never commit secrets, personally sensitive data, actual private/public network addresses, MAC addresses, wireless capture data, or live credentials.
+**My documentation template:** Objective; hardware/software; prerequisites; architecture; setup; tests; evidence; issues; lessons; security considerations; future improvements. I do not publish actual network addresses, MAC addresses, raw wireless captures, credentials, keys, sensitive local paths, or private data.
 
-**Ethics and containment:** Practice offensive techniques only on systems and RF equipment owned or explicitly authorized for testing. Keep intentionally vulnerable targets isolated from personal devices and the live NAS. Do not transmit harmful RF interference or interfere with third-party wireless networks. Prefer PCAP replays, emulators, shielded setups, and sanitized datasets when possible.
+**My ethics and containment rules:** I practice offensive techniques only on systems and RF equipment I own or am authorized to test. I keep intentionally vulnerable targets away from personal devices and my production NAS. I do not transmit harmful interference or interact with third-party wireless networks without authorization. I prefer PCAP replays, emulators, contained test setups, and sanitized datasets.
 
 ---
 
@@ -211,7 +211,7 @@ Day 1 begins after the homelab and ORACLE builds are complete.
 | Week 3 | Use Bash to select logs and Python to normalize timestamps and summarize flows | Reproduce a timeline from two sources |
 | Week 4 | Index Sysmon and Linux logs in Splunk Enterprise, write SPL searches, build a dashboard and test an alert | Explain one alert, a benign alternative and the next evidence needed |
 
-The first month previews the investigation. Reuse these artifacts as you work through the six milestones. Add tools only when a question calls for them.
+The first month is a proposed investigation preview. I will reuse these artifacts across the six milestones and add tools only when a question calls for them.
 
 ### 1. Characterize the network
 
@@ -286,7 +286,7 @@ The first month previews the investigation. Reuse these artifacts as you work th
 - Regulatory/ethical scope, test SSIDs, AP allowlists, privacy, capture retention and secure remote administration.
 
 ### B. Authorized red-team assessment
-- Inventory your **own** test access points and clients.
+- I will inventory my **own** authorized test access points and clients.
 - Understand what WPA handshakes and PMKID records represent, how capture files are structured and how to verify capture integrity.
 - Perform scoped capture collection only on expressly authorized lab Wi-Fi; avoid collecting neighboring users' traffic.
 - Learn **offline password auditing with Hashcat** against intentionally chosen test credentials/datasets; compare strong vs weak passphrases and produce remediation guidance.
@@ -322,7 +322,7 @@ The first month previews the investigation. Reuse these artifacts as you work th
 
 **Deliverables:** Hardware/firmware notes, authorized-scope checklist, capture validator, inventory and reports, detection rules, privacy review and wireless hardening scorecard.
 
-## Advanced Cybersecurity Specializations — 12 Additional Modules (after local AI)
+## Advanced Cybersecurity Specializations — 12 Additional Modules (planned)
 
 **Full practical syllabus:** [Red, Blue, and Purple Team Advanced Specializations](red-blue-purple-specializations.md). This adds explicit learning objectives, realistic test labs, recommended tools, deliverables, pass criteria, and a shared investigation capstone. Existing Tracks 4–6 remain the foundational Blue, Red/Purple, and Pwnagotchi/Wi-Fi curriculum; the following modules build on them.
 
@@ -354,7 +354,7 @@ The first month previews the investigation. Reuse these artifacts as you work th
 5. **Purple Team:** Improve a control/detection, retest, and document before/after evidence.
 6. **Optional CTI/BAS/AI:** Connect public reporting, repeated validation and local AI-assisted study.
 
-All lab exercises stay scoped, consent-based and isolated from household services. This curriculum is **planned**, not work already completed. SENTINEL remains the first cybersecurity specialization.
+I keep these future exercises scoped, consent-based, and isolated from household services. The advanced modules in this section are **planned**, not completed. I have already begun Stage 3 with an isolated network and a first packet capture, and I will use SENTINEL for deeper network-security/Blue Team study.
 
 ## Track 7 — Privacy, Personal Security and Self-Hosting
 
@@ -577,22 +577,20 @@ These tracks can reinforce knowledge for **CompTIA A+**, **Network+**, **Securit
 | Services, virtualization and architecture | 1, 2, 15, 16 |
 | RF/signal processing and hardware | 9–14 |
 
-## Suggested starting session
+## Earlier infrastructure starting checklist (historical)
 
-1. Compare the intended homelab setup with what is running on THE FORGE, COMMS and ORACLE. Mark each item working, unfinished or deferred.
-2. Pick the first unfinished item that affects everyday use. Record how to verify it, then finish and test it.
-3. For ORACLE, check the existing Ollama model and interface against Track 1. Resume at the first unfinished step.
+Before beginning Stage 3, I planned to compare the deployed systems with the intended homelab design, finish any necessary operational setup, and revisit the remaining ORACLE tutor work. I now maintain outstanding reliability and AI-tutor tasks separately rather than treating them as barriers to network-security training.
 
-## First SENTINEL session after both builds
+## My next SENTINEL session (planned)
 
-1. Draw one test client, its DNS resolver and a local test service. Label the connections you expect.
-2. Record five minutes of idle activity on the isolated test client. Then open the local service by hostname twice and note the times.
-3. Compare the two periods in Wireshark. Record the source, destination, protocol, time and evidence for each expected connection. Did the second visit need a fresh DNS query?
-4. Save the capture privately. Start the [SENTINEL](#sentinel) notebook with one observation, one possible explanation and one question to test next.
+1. I will diagram one test client, its DNS resolver, and a local test service, identifying the connections I expect.
+2. I will record idle activity inside an authorized test environment, then make two controlled requests to a local test service and note their timing.
+3. I will compare the captures in Wireshark, identifying source, destination, protocol, time, and supporting packets. I will check whether the second request required a fresh DNS query.
+4. I will keep the raw capture private and document one observation, one explanation to test, and one open question in my [SENTINEL](#sentinel) notebook.
 
 
 ## Guiding principle
 
 **Build something interesting → understand it → secure it → break it safely in an approved environment → observe what happened → improve it → document the process.**
 
-No arbitrary deadline. The homelab is a place to experiment and learn.
+I set no arbitrary deadline. My homelab is a place to experiment and learn.
