@@ -2,26 +2,23 @@
 
 A living portfolio documenting the design, deployment, security, automation, and recovery of my self-hosted home infrastructure.
 
-## Current Status — 2026-10-14
+## Current Status — 2026-12-28
 
-**Milestone reached: Raspberry Pi NAS and Plex are operational.**
+**Current focus: Stage 3 — network security and packet analysis.** The infrastructure and the first isolated lab are built; the learner-owned ARP/ICMP packet-capture exercise remains outstanding.
 
-- Raspberry Pi 5 with Raspberry Pi OS Lite / Debian 13 and OpenMediaVault 8.
-- Seagate IronWolf 4 TB EXT4 storage.
-- Two authenticated SMB shares: **NAS** (Media, Docs, Backups) and **CyberLabs** (separate).
-- NAS mapped as a Windows network drive; router DHCP reservation configured.
-- SMART monitoring and scheduled disk health tests enabled.
-- Docker and Compose installed, with container data on the HDD.
-- **Plex Media Server** deployed in Docker; local and remote streaming tested successfully.
-- Backup to an independent second device **not yet configured**; email alerts deferred.
+| Milestone | Current state | Evidence |
+| --- | --- | --- |
+| Raspberry Pi NAS, SMB and Plex | Core operational | [NAS/Plex build log](docs/build-log-2026-10-14-nas-plex.md) |
+| Proxmox virtualization and ORACLE local AI | Core infrastructure deployed | Automation milestone below; advanced local-AI integration not fully verified |
+| Stage 2.5 — n8n / Telegram automation | **Training milestone complete**; operational hardening pending | [2026-12-28 automation log](docs/build-log-2026-12-28-stage2-automation.md) |
+| Stage 3 Lesson 1 — isolated lab | **Built and basic isolation validated**; packet capture pending | [2026-12-28 lab log](docs/build-log-2026-12-28-stage3-isolated-lab.md) |
+| Independent backups and restores | Not complete | Same-host automation backup exists; separate secure backup and restore testing remain |
 
-Detailed work log: [October 14 NAS and Plex milestone](docs/build-log-2026-10-14-nas-plex.md).
+### Next hands-on exercise
 
-## Immediate Next Priority
+Use the two minimal Debian guests on a standalone Proxmox Linux bridge to capture and explain **ARP + ICMP** with tcpdump. Then move to Nmap, Wireshark and network investigation, reinforced with selected TryHackMe / HTB Academy exercises. The guests' actual IP addresses and home-network details are deliberately kept in private documentation.
 
-**Finish the homelab and ORACLE local AI model.** Review the remaining infrastructure work, then finish configuring and testing the local model. Ollama is already running in an Ubuntu VM on Proxmox, and n8n has an approval workflow.
-
-Once both builds are complete, start the [SENTINEL 30-day plan](docs/learning-agenda.md#sentinel). This first cybersecurity specialization blends Blue Team operations with digital network intelligence.
+**Training rule:** Build → Understand → Capture evidence → Investigate → Document. Learn new languages and tools when an active lab project calls for them; do not wait for perfect homelab automation to begin cybersecurity training.
 
 ## Complete Learning Curriculum
 
@@ -34,7 +31,7 @@ The [**expanded Techie learning curriculum**](docs/learning-agenda.md) includes 
 
 **Personalized learning depth:** **Go deep** on network security/reconnaissance, threat hunting/DFIR, Red Team/penetration testing, malware analysis/reversing (later), web/API security, OSINT/CTI, and AI security. **Working knowledge** in RF/SDR/wireless and embedded/hardware. **Just explore** cloud security. Learn each supporting language only when a real project requires it: Python first, JS/PHP/SQL with web work, PowerShell for Windows, and C/C++/Assembly later with malware analysis. See the [master learning-depth matrix](docs/learning-agenda.md#personalized-cybersecurity-learning-depths-updated-2026-10-25) and [advanced specialization guide](docs/red-blue-purple-specializations.md).
 
-The topics are an interest-driven playground rather than a fixed study timetable. **Local AI and properly isolated lab infrastructure precede risky cybersecurity exercises**, and independent NAS backup remains deferred until a separate physical drive is available.
+The topics are an interest-driven playground rather than a fixed study timetable. **Basic lab isolation is now established**; verify boundaries again before riskier exercises. Independent NAS backup remains deferred until a separate physical drive is available.
 
 ## Cybersecurity Hardware & Field Toolkit
 
@@ -42,7 +39,7 @@ The [**Cybersecurity Hardware & Tooling Curriculum**](docs/cybersecurity-hardwar
 
 ## Additional Goals
 
-- Prepare the Dell OptiPlex for virtualization and lab VMs (Proxmox VE if suitable).
+- Maintain the existing Proxmox host and lightweight isolated lab guests; expand only when the exercises justify it.
 - Add a **separate backup destination** and practice restore/recovery.
 - Integrate Home Assistant and Ring, add personal automations and monitoring.
 - Develop Python automation and infrastructure tools.
@@ -52,10 +49,10 @@ The [**Cybersecurity Hardware & Tooling Curriculum**](docs/cybersecurity-hardwar
 ## Architecture
 
 - **Storage and media:** Raspberry Pi 5 NAS, OpenMediaVault 8, IronWolf 4 TB, Docker, Plex.
-- **Lab compute** — Dell OptiPlex 7060 for virtualization and local AI.
+- **Lab compute** — Dell OptiPlex 7060 running Proxmox virtualization, local AI, and a separate internal-only training bridge.
 - **Automation (planned):** Home Assistant and narrowly scoped agent integrations.
 - **Development:** Python, Git, APIs.
-- **Security (planned):** Segmented lab networks, logging, monitoring, safe attack/detection exercises.
+- **Security lab:** Segmented Debian training VMs and baseline connectivity checks are established; packet analysis and detection exercises are next.
 
 ## Repository Structure
 
@@ -76,3 +73,5 @@ Do not commit passwords, API keys, tokens, public IP addresses, private home add
 ## Build Log
 
 - [2026-10-14 — Raspberry Pi NAS and Plex](docs/build-log-2026-10-14-nas-plex.md)
+- [2026-12-28 — Stage 2.5 automation milestone](docs/build-log-2026-12-28-stage2-automation.md)
+- [2026-12-28 — Stage 3 isolated network setup](docs/build-log-2026-12-28-stage3-isolated-lab.md)
