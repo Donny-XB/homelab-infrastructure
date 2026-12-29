@@ -1,7 +1,7 @@
 # Techie Cybersecurity Hardware & Tooling Curriculum
 
-**Status:** Planned learning toolkit, expanded 2026-10-14.  
-**Priority:** The fully local AI tutor on the Dell OptiPlex 7060 remains the **next major build**. This toolkit is a future branch of the curriculum, not a current shopping list or a record of equipment already owned.
+**Status:** My optional hardware learning toolkit, originally expanded October 14, 2026.  
+**Current priority:** I have started Stage 3 network-security training in my isolated virtual lab. I will explore physical/RF and hardware tools when a concrete learning exercise calls for them. This is a **planned study list**, not a shopping list or an inventory of equipment I claim to own.
 
 **Related:** [Master Curriculum](learning-agenda.md) · [Red/Blue/Purple Specializations](red-blue-purple-specializations.md) · [Local AI Plan](../ai/README.md)
 
@@ -9,7 +9,7 @@
 
 Security research spans **networking, wireless, RFID/NFC, radio, USB, physical access, embedded firmware, and hardware signals**. Different tools answer different questions. Buying a multi-tool does not replace understanding protocols, legal authorization, electrical safety, scope, and what a measurement actually proves.
 
-We will learn the **underlying technology first**, then use suitable equipment in **owned, isolated, authorized** tests. Tools below are **candidates to study**, not claimed purchases, commitments, or necessary prerequisites.
+I plan to learn the **underlying technology first**, then use suitable equipment in **my own isolated, authorized** tests. Tools below are **candidates to study**, not claimed purchases, commitments, or necessary prerequisites.
 
 ## Toolkit map
 
@@ -47,7 +47,7 @@ We will learn the **underlying technology first**, then use suitable equipment i
 
 **Exercises**
 1. Catalog a handful of **owned training tags** and record which information is publicly readable and which operations require authentication.
-2. Capture and compare a simple IR transmission from a device you own (for example, a test remote), then diagram the message format.
+2. Capture and compare a simple IR transmission from a device I own (for example, a test remote), then diagram the message format.
 3. Read a supported development-board GPIO signal and verify voltage compatibility.
 4. Create a security comparison of IR, RFID, NFC, BLE and sub-GHz technologies without assuming interchangeable attacks.
 
@@ -138,7 +138,7 @@ We will learn the **underlying technology first**, then use suitable equipment i
 
 ## Recommended progression — not a shopping checklist
 
-**Tier 0 — Use what is already available:** Dell, Raspberry Pi NAS, Windows workstation, virtual machines, GitHub and a local AI tutor; learn protocols in software before buying hardware.
+**Tier 0 — Use what I already have:** My Dell, Raspberry Pi NAS, Windows workstation, virtual machines, GitHub, and deployed local AI infrastructure. I will study protocols in software before buying more hardware; a fully validated offline AI tutor remains a separate future goal.
 
 **Tier 1 — Low-complexity physical fundamentals:** Owned ESP32/dev board, NFC test tags, USB-UART adapter and a multimeter. Add Flipper Zero **if** its multiprotocol labs are interesting enough to justify it.
 
@@ -146,11 +146,11 @@ We will learn the **underlying technology first**, then use suitable equipment i
 
 **Tier 3 — Deeper investigations:** HackRF/PortaPack, WiFi Pineapple, USB Rubber Ducky, LAN Turtle, O.MG Cable, JTAGulator, ChipWhisperer and a cyberdeck only if a specific exercise needs them.
 
-**Buy/select based on:** supported protocols and frequencies, maintained firmware, Linux/Windows driver compatibility, learning value, risk, cost and test-environment requirements. Do not assume a tool solves a problem merely because it appears in a video.
+**My selection criteria:** I will consider supported protocols and frequencies, maintained firmware, Linux/Windows compatibility, learning value, risk, cost, and lab requirements. I will not assume a tool solves a problem simply because I saw it in a video.
 
 ## Tool-independent methodologies
 
-Every hardware lab should follow:
+For future hardware experiments, I will follow this method:
 
 1. **Question & scope:** Name the owned test device and define allowed operations.
 2. **Protocol & threat model:** Understand what each interface is actually doing.
@@ -160,6 +160,6 @@ Every hardware lab should follow:
 6. **Remediation and retest:** Improve the configuration/design and compare outcomes.
 7. **Documentation:** Store only sanitized notes, example data and findings in GitHub.
 
-**Privacy/security:** Do not publish RF capture files containing others' transmissions, real badge secrets, unredacted packet captures, passwords, personal MAC addresses, or identifiable household security details. Do not connect intentionally vulnerable hardware to the production NAS or expose device admin panels to the internet.
+**My privacy and safety rules:** I will not publish other people's RF traffic, real access credentials, unredacted packet captures, personal MAC addresses, or identifiable household security details. I will not connect intentionally vulnerable training hardware to my production NAS or expose device management interfaces to the Internet.
 
-> **Next action remains unchanged:** Finish the **fully local AI tutor** first. Then select a hardware track by interest and build the smallest controlled experiment needed to learn it.
+> **My next action:** I am focusing on Stage 3 traffic analysis first. I will choose a hardware mini-project only when it reinforces an active question, and I will keep it small, lawful, and isolated.
