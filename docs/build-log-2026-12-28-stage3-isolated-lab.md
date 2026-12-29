@@ -1,6 +1,6 @@
 # Build Log — 2026-12-28: Stage 3 Lesson 1 — Isolated Network Lab
 
-**Status:** Lab setup and baseline IPv4 isolation checks complete. **User packet-capture exercise pending.**
+**Status:** **Lesson 1 complete — lab setup, initial isolation checks, packet capture, baseline snapshots and local documentation.** Packet-capture results and snapshot completion are recorded from the owner's December 28, 2026 setup notes; the raw PCAP has not been independently reviewed in this repository.
 
 ## Objective
 Prepare a small, safely segmented Proxmox training network to practice traffic generation, packet capture, protocol analysis, authorized reconnaissance, and incident investigation.
@@ -36,34 +36,45 @@ All actual LAN addresses and guest IP assignments are intentionally omitted from
 ## Isolation limits
 A private Linux bridge without an uplink is a good first training boundary, **not a universal security guarantee**. Neither guest should be dual-homed or configured to forward traffic. The hypervisor and its console still have management access; automatic IPv6 behavior, host firewall policies, guest privileges, and any future network changes should be reviewed before higher-risk experiments.
 
-## Lesson 1 — Learner-owned exercise (not yet completed)
-1. Open the analyst VM's Proxmox console.
-2. Use `tcpdump` on its guest NIC to capture **ARP and ICMP** traffic to a `.pcap` file (requires capture privileges).
-3. From the second VM, send a small number of ICMP echo requests to the analyst VM.
-4. Stop capture, read the `.pcap` with `tcpdump -r`, and identify source/destination addresses, ARP resolution (if not already cached), ICMP echo requests, and echo replies.
-5. Explain the difference between a MAC address and an IP address, and why ARP resolution is needed on an IPv4 LAN.
-6. Write a brief evidence-based summary. Save only a **synthetic lab capture** with no personal or home-network traffic.
+## Lesson 1 — Packet capture completed
 
-Suggested example (run **on the analyst VM**, replacing only the output filename):
+According to the December 28 local lesson record:
+
+- On **VM 102 (`stage3-analyst`)**, `tcpdump` recorded ARP and ICMP traffic on the guest's `ens18` interface into a `.pcap` under the lab user's home directory.
+- **VM 103 (`stage3-target`)** sent **three ICMP echo requests** to the analyst. All three echo replies arrived (**0% loss**).
+- `tcpdump` reported **10 packets captured, 0 dropped**.
+- The saved trace was reported to contain **three ICMP request/reply pairs** (six frames) and **two ARP request/reply pairs** (four frames).
+- ARP maps local IPv4 addresses to Ethernet MAC addresses. In this capture, the ARP frames were observed **after the ping packets**; the capture by itself does **not** explain why. Do not present an unverified explanation as established fact.
+- The observed flow remained between the two isolated training guests, not the real home network.
+
+Representative capture command (run on the analyst VM):
 
 ```bash
 sudo tcpdump -i ens18 -n -e -w lesson1-arp-icmp.pcap 'arp or icmp'
 ```
 
-The capture requires suitable privilege; if `sudo` is not configured, use the administrator-approved console privilege mechanism. If ARP is absent, the neighbor entry may already be cached. Do not disrupt existing connectivity just to force ARP traffic.
+**Evidence note:** The PCAP is stored in the private lab, not this public repository. Reported packet counts are transcribed from the owner's setup record; no packet-level source evidence has been uploaded or audited here.
 
-## Remaining checklist
-- [x] Standalone isolated bridge created and management bridge left intact.
-- [x] Two lightweight VMs boot and communicate across the lab.
-- [x] Basic routes, host forwarding, bridge attachments, and intended isolation checked.
-- [ ] User captures and analyzes traffic, including ARP and ICMP when observable.
-- [ ] Save sanitized evidence, training notes, and baseline snapshot(s) if supported.
-- [ ] Confirm snapshots and any guest changes after the initial setup.
+## Snapshots and completion checklist
+
+- [x] Standalone isolated bridge created; management bridge left intact.
+- [x] Two lightweight Debian VMs boot and communicate inside the lab.
+- [x] Guest routes, host forwarding, bridge attachments and basic IPv4 isolation checks completed.
+- [x] ARP/ICMP traffic captured and summarized in the owner's local notes.
+- [x] Proxmox baseline snapshots named `lesson1-baseline` created for both VMs; both reported **OK**. Snapshots **include RAM**.
+- [x] Local Lesson 1 text documentation created.
+- [ ] Optional: independently review saved `.pcap` in Wireshark and include sanitized annotated evidence in a future portfolio write-up.
+
+Snapshots are **local rollback points, not independent backups**. Preserve offline copies before any future high-impact lab experiments.
+
+### How to resume the lab
+
+Start VM 102 and VM 103 in Proxmox, then sign in using their console sessions. Neither VM runs SSH or a desktop by default. When finished, use a **graceful guest shutdown**; avoid forced stops unless necessary.
 
 ## Tools and next lesson
 Only the three verified packages above are claimed as installed. **Wireshark/TShark, Nmap, curl, Python, and other tools were not confirmed installed** during this lesson. Prefer examining the exported PCAP in Wireshark on a trusted workstation rather than introducing a desktop into the minimal Debian VMs. Introduce Nmap, TShark, Netcat, and Python only when a project needs them.
 
-**Next lesson:** Characterize ARP/ICMP/TCP/UDP traffic, perform limited Nmap discovery against the explicitly owned lab guests, and investigate the resulting packet captures. Optional TryHackMe/HTB Academy reinforcement is separate from the isolated lab and should run in the platforms' own authorized environments.
+**Next lesson:** Build on the completed capture by characterizing ARP/ICMP/TCP/UDP traffic, performing limited Nmap discovery against the explicitly owned lab guests, and investigating the resulting packet captures. Optional TryHackMe/HTB Academy reinforcement is separate from the isolated lab and should run in the platforms' own authorized environments.
 
 ## Credential hygiene
 A password-like string appeared in an earlier planning document and was removed. If it was a real password, rotate it; removing text from a document does not guarantee removal from revision history. Do not commit credentials or actual network topology to this repository.
